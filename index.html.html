@@ -1,0 +1,278 @@
+
+<div id="rt187">
+<style>
+#rt187{font-family:Arial,"Noto Sans KR",sans-serif;color:#182230;background:#f7f9fc;width:100%;max-width:1000px;margin:auto;padding:18px;border-radius:16px;box-sizing:border-box}
+#rt187 *{box-sizing:border-box}
+#rt187 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+#rt187 h1{font-size:24px;margin:0;font-weight:850}
+#rt187 .sub{font-size:12px;color:#718096;margin-top:5px}
+#rt187 .tag{font-size:11px;background:#eaf2ff;color:#2864bd;padding:8px 12px;border-radius:20px;font-weight:750}
+#rt187 .panel{background:white;border:1px solid #e3e8ef;border-radius:14px;padding:17px;margin-bottom:13px;box-shadow:0 2px 8px #18223008}
+#rt187 .arena-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#rt187 .round-info{font-size:13px;color:#64748b}
+#rt187 .round-info strong{font-size:18px;color:#182230}
+#rt187 .phase-pill{font-size:12px;background:#edf2f8;padding:7px 12px;border-radius:20px;font-weight:700}
+#rt187 .arena{height:340px;border-radius:12px;background:#2865bd;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;color:white;transition:background .15s}
+#rt187 .arena.red{background:#d83b42}
+#rt187 .arena.green{background:#269b68}
+#rt187 .msg{font-size:32px;font-weight:850;text-align:center;padding:20px;z-index:3;line-height:1.4;pointer-events:none}
+#rt187 .hint{font-size:13px;opacity:.88;margin-top:9px;font-weight:500}
+#rt187 .ally-shot .msg{position:absolute;top:12px;left:0;right:0;font-size:22px}
+#rt187 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+#rt187 .stat{background:#f5f7fa;border:1px solid #edf0f4;border-radius:10px;padding:12px;text-align:center}
+#rt187 .stat small{display:block;color:#718096;font-size:11px;margin-bottom:6px}
+#rt187 .stat strong{font-size:20px}
+#rt187 .progress{height:7px;background:#e9edf3;border-radius:8px;margin-top:14px;overflow:hidden}
+#rt187 .progress>div{height:100%;width:0;background:#3478df;transition:width .2s}
+#rt187 .roundline{display:flex;justify-content:space-between;font-size:11px;color:#718096;margin-top:8px}
+#rt187 .controls{margin-top:15px}
+#rt187 button,#rt187 select{font:inherit}
+#rt187 .controls button{width:100%;border:0;border-radius:9px;padding:13px;font-weight:750;cursor:pointer}
+#rt187 .primary{background:#3478df;color:white}
+#rt187 .secondary{background:#edf1f6;color:#344256}
+#rt187 button:disabled,#rt187 select:disabled{opacity:.4;cursor:not-allowed}
+#rt187 .section-heading{font-size:15px;font-weight:850;margin:0 0 15px}
+#rt187 .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#rt187 .setting label{display:block;font-size:12px;color:#64748b;margin-bottom:7px;font-weight:650}
+#rt187 select{width:100%;padding:11px;border:1px solid #dce3ec;border-radius:8px;background:white;color:#182230}
+#rt187 .keys{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+#rt187 .keybox{border:1px solid #e5eaf0;border-radius:9px;padding:10px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#rt187 .keybox small{color:#64748b;font-size:11px}
+#rt187 .keybox button{min-width:42px;border:0;background:#edf3fb;border-radius:7px;padding:8px 10px;color:#245ca9;font-weight:850;cursor:pointer}
+#rt187 .keybox button.listening{background:#fff0d7;color:#a45b00}
+#rt187 .legend{font-size:11px;color:#8792a1;margin-top:12px;line-height:1.6}
+#rt187 .statusline{font-size:11px;color:#3478df;margin-top:8px}
+#rt187 .result{display:none;margin-top:13px}
+#rt187 .result-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#rt187 .resultitem{background:#f5f7fa;border-radius:10px;padding:13px}
+#rt187 .resultitem small{display:block;color:#718096;font-size:11px;margin-bottom:8px}
+#rt187 .resultitem strong{font-size:20px}
+#rt187 .result h3{margin:0 0 13px;font-size:16px}
+#rt187 .dot{position:absolute;width:17px;height:17px;border-radius:50%;z-index:2;transform:translate(-50%,-50%)}
+#rt187 .enemy{background:#ff3039;border:2px solid white;box-shadow:0 0 0 2px #8d1820}
+#rt187 .ally{background:#51b9ff;border:2px solid white;box-shadow:0 0 0 2px #1267a8}
+#rt187 .self{background:white;border:3px solid #163c6b;box-shadow:0 0 0 2px white}
+#rt187 .projectile{position:absolute;width:13px;height:13px;border-radius:50%;background:#ffe35a;border:2px solid white;z-index:4;box-shadow:0 0 9px white}
+#rt187 .reaction{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:white;color:#182230;padding:8px 13px;border-radius:8px;font-weight:800;font-size:13px;z-index:5;box-shadow:0 2px 10px #0002}
+#rt187 .quadrants{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;z-index:2}
+#rt187 .quadrant{border:1px solid #ffffff85;background:#ffffff10;cursor:crosshair;display:flex;align-items:center;justify-content:center;user-select:none}
+#rt187 .quadrant.target{background:#ffffff38;box-shadow:inset 0 0 0 3px #fff}
+#rt187 .quadrant-label{font-size:12px;font-weight:800;color:#ffffffc9;pointer-events:none}
+#rt187 .hard-progress{position:absolute;top:12px;right:12px;z-index:4;background:#fff;color:#182230;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:850;pointer-events:none}
+#rt187 .hard-instruction{position:absolute;bottom:12px;left:0;right:0;z-index:4;text-align:center;font-size:14px;font-weight:850;color:white;text-shadow:0 1px 4px #0008;pointer-events:none}
+@media(max-width:650px){#rt187{padding:11px}#rt187 h1{font-size:21px}#rt187 .arena{height:290px}#rt187 .msg{font-size:27px}#rt187 .settings-grid{grid-template-columns:1fr}#rt187 .result-summary{grid-template-columns:1fr 1fr}}
+</style>
+
+<div class="header"><div><h1>REACTION TRAINER</h1><div class="sub">단색 반응 훈련 · Prototype 18.7</div></div><div class="tag">INDEPENDENT TRAINING</div></div>
+<section class="panel">
+<div class="arena-top"><div class="round-info"><strong id="roundStat">0 / 20</strong> 회차 진행</div><div class="phase-pill" id="phaseLabel">대기 중</div></div>
+<div class="arena" id="arena"><div class="msg" id="message">훈련을 시작하세요<div class="hint">상황이 발생하면 정확하게 반응하세요</div></div></div>
+<div class="stats"><div class="stat"><small>성공</small><strong id="successStat">0</strong></div><div class="stat"><small>실패</small><strong id="failStat">0</strong></div><div class="stat"><small>남은 훈련</small><strong id="remainingLabel">20회</strong></div></div>
+<div class="progress"><div id="progressBar"></div></div><div class="roundline"><span>훈련 진행률</span><span id="progressText">0%</span></div>
+<div class="controls"><button class="primary" id="startBtn">훈련 시작</button><button class="secondary" id="stopBtn" disabled>훈련 종료</button></div>
+</section>
+<section class="panel">
+<h2 class="section-heading">훈련 설정</h2>
+<div class="settings-grid">
+<div class="setting"><label for="roundSelect">훈련 회차</label><select id="roundSelect"><option value="10">10회</option><option value="20" selected>20회</option><option value="30">30회</option><option value="50">50회</option></select></div>
+<div class="setting"><label for="modeSelect">훈련 모드</label><select id="modeSelect"><option value="normal" selected>보통</option><option value="hard">어려움</option></select></div>
+</div>
+<div class="keys">
+<div class="keybox"><small>자기 상태 해제</small><button data-action="self">D</button></div>
+<div class="keybox"><small>아군 상태 해제</small><button data-action="ally">2</button></div>
+<div class="keybox"><small>제압 해제</small><button data-action="suppress">1</button></div>
+<div class="keybox"><small>스킬 보호막</small><button data-action="shield">E</button></div>
+<div class="keybox"><small>위협적 궁극기 회피</small><button data-action="ultimate">F</button></div>
+<div class="keybox"><small>체력 위험 대응</small><button data-action="health">3</button></div>
+<div class="keybox"><small>귤! / 응수!</small><button data-action="counter">W</button></div>
+<div class="keybox"><small>궁극기로 대응</small><button data-action="ultimateResponse">R</button></div>
+</div>
+<div class="legend">중복 키는 설정할 수 없습니다. ESC로 키 설정을 취소할 수 있습니다.</div><div class="statusline" id="keyStatus">키 설정 준비 완료</div>
+</section>
+<section class="panel result" id="result"><h3>훈련 결과</h3><div class="result-summary"><div class="resultitem"><small>정확도</small><strong id="rAccuracy">0%</strong></div><div class="resultitem"><small>평균 반응속도</small><strong id="rAverage">-</strong></div><div class="resultitem"><small>성공</small><strong id="rSuccess">0</strong></div><div class="resultitem"><small>실패</small><strong id="rFail">0</strong></div></div></section>
+</div>
+
+<script>
+(()=>{
+const root=document.getElementById('rt187');if(root.dataset.ready)return;root.dataset.ready='1';
+const $=id=>root.querySelector('#'+id),arena=$('arena');
+const defaults={self:'d',suppress:'1',shield:'e',ally:'2',ultimate:'f',health:'3',counter:'w',ultimateResponse:'r'};
+let keys={...defaults},listening=null,running=false,phase='idle',round=0,total=20,success=0,fail=0,times=[],current=null,startedAt=0,waitTimer=null,limitTimer=null,launchTimer=null,raf=null,projectile=null,lastTypes=[];
+function updateKeys(){root.querySelectorAll('[data-action]').forEach(b=>{b.textContent=keys[b.dataset.action].toUpperCase();b.classList.toggle('listening',listening===b.dataset.action);});}
+function clearTimers(){clearTimeout(waitTimer);clearTimeout(limitTimer);clearTimeout(launchTimer);waitTimer=limitTimer=launchTimer=null;if(raf)cancelAnimationFrame(raf);raf=null;}
+function clearVisual(){clearTimers();arena.querySelectorAll('.dot,.projectile,.reaction,.quadrants,.hard-progress,.hard-instruction').forEach(x=>x.remove());arena.classList.remove('red','green','ally-shot');projectile=null;}
+function setArena(color,text,hint=''){arena.classList.remove('red','green');if(color==='red')arena.classList.add('red');if(color==='green')arena.classList.add('green');$('message').innerHTML=text+(hint?'<div class="hint">'+hint+'</div>':'');}
+function updateStats(){$('roundStat').textContent=round+' / '+total;$('successStat').textContent=success;$('failStat').textContent=fail;$('progressBar').style.width=(round/total*100)+'%';$('progressText').textContent=Math.round(round/total*100)+'%';$('phaseLabel').textContent=phase==='wait'?'상황 대기':phase==='active'?'상황 발생':phase==='done'?'훈련 종료':'대기 중';$('remainingLabel').textContent=total-round+'회';}
+function randomType(){
+const pool=['status','status','status','suppress','shield','none','shot','ultimate','health','counter','counter','ultimateResponse'];
+let choices=pool.filter(t=>!lastTypes.slice(-2).every(x=>x===t));
+if(!choices.length)choices=pool;
+const t=choices[Math.floor(Math.random()*choices.length)];
+lastTypes.push(t);if(lastTypes.length>4)lastTypes.shift();return t;
+}
+function randomHardSteps(){
+const roll=Math.random()*100;
+if(roll<30)return 3;
+if(roll<57)return 4;
+if(roll<80)return 5;
+if(roll<92)return 6;
+return 7;
+}
+function start(){if(running)return;total=Number($('roundSelect').value);round=success=fail=0;times=[];lastTypes=[];$('result').style.display='none';running=true;$('startBtn').disabled=true;$('stopBtn').disabled=false;$('roundSelect').disabled=true;$('modeSelect').disabled=true;nextRound();}
+function nextRound(){clearVisual();if(!running)return;if(round>=total){finish();return;}round++;updateStats();phase='wait';setArena('blue','준비','다음 상황을 기다리는 중');waitTimer=setTimeout(()=>{if(running)trigger(randomType());},3000+Math.random()*2000);updateStats();}
+function trigger(type){
+if(!running)return;clearVisual();phase='active';
+const statuses=['기절','속박','수면','공포','도발','침묵','둔화'];
+current={type,started:performance.now(),target:null,allyIndex:null};startedAt=current.started;
+if(type==='status'){current.required='self';setArena('red',statuses[Math.floor(Math.random()*statuses.length)]);armLimit(2000);}
+else if(type==='suppress'){current.required='suppress';setArena('red','제압됨');armLimit(2000);}
+else if(type==='counter'){current.required='counter';setArena('red',Math.random()<.5?'귤!':'응수!');armLimit(2000);}
+else if(type==='shield'){current.required='shield';setArena('red','투사체 감지');armLimit(1300);}
+else if(type==='none'){setArena('red','위협 없음');armLimit(2000);}
+else if(type==='ultimate'){current.required='ultimate';setArena('red','위협적 궁극기');armLimit(1800);}
+else if(type==='ultimateResponse'){current.required='ultimateResponse';setArena('red','궁극기로 대응');armLimit(1800);}
+else if(type==='health'){current.required='health';setArena('red','체력 위험');armLimit(1800);}
+else if(type==='shot')startShot();
+else if(type==='hardClick')startHardClick();
+updateStats();
+}
+function armLimit(ms){
+const duration=$('modeSelect').value==='hard'?1000:ms;
+limitTimer=setTimeout(()=>{
+if(!running||phase!=='active')return;
+resolve(current&&current.type==='none',true);
+},duration);
+}
+function startHardClick(){
+current.type='hardClick';current.stepsRequired=randomHardSteps();current.stepsDone=0;
+setArena('red','위치 반응 훈련','목표 면을 1초 안에 우클릭하세요');
+nextHardTarget();
+}
+function nextHardTarget(){
+if(!running||phase!=='active'||!current||current.type!=='hardClick')return;
+clearTimeout(limitTimer);
+arena.querySelectorAll('.quadrants,.hard-progress,.hard-instruction').forEach(x=>x.remove());
+const names=['좌측 상단','우측 상단','좌측 하단','우측 하단'];
+const target=Math.floor(Math.random()*4);current.targetQuadrant=target;
+const grid=document.createElement('div');grid.className='quadrants';
+for(let i=0;i<4;i++){
+const cell=document.createElement('div');cell.className='quadrant'+(i===target?' target':'');cell.dataset.quadrant=String(i);
+const label=document.createElement('span');label.className='quadrant-label';label.textContent=names[i];cell.appendChild(label);grid.appendChild(cell);
+}
+arena.appendChild(grid);
+const progress=document.createElement('div');progress.className='hard-progress';progress.textContent=(current.stepsDone+1)+' / '+current.stepsRequired;arena.appendChild(progress);
+const instruction=document.createElement('div');instruction.className='hard-instruction';instruction.textContent=names[target]+'을 우클릭!';arena.appendChild(instruction);
+current.targetStarted=performance.now();
+limitTimer=setTimeout(()=>{if(running&&phase==='active'&&current&&current.type==='hardClick')resolve(false,true);},1000);
+}
+function handleHardRightClick(e){
+if(!running||phase!=='active'||!current||current.type!=='hardClick')return;
+e.preventDefault();
+const cell=e.target.closest('.quadrant');
+if(!cell||!arena.contains(cell)){resolve(false);return;}
+if(Number(cell.dataset.quadrant)!==current.targetQuadrant){resolve(false);return;}
+clearTimeout(limitTimer);
+current.stepsDone++;
+if(current.stepsDone>=current.stepsRequired){resolve(true);return;}
+nextHardTarget();
+}
+function addDot(x,y,cls){const d=document.createElement('div');d.className='dot '+cls;d.style.left=x+'%';d.style.top=y+'%';arena.appendChild(d);return d;}
+function startShot(){
+current.type='shot';const selfTarget=Math.random()<.5;current.target=selfTarget?'self':'ally';
+[[18,69],[34,76],[50,79],[66,76],[82,69]].forEach(p=>addDot(p[0],p[1],'ally'));
+addDot(50,24,'enemy');if(selfTarget)addDot(50,88,'self');else current.allyIndex=Math.floor(Math.random()*5);
+if(!selfTarget)arena.classList.add('ally-shot');
+setArena('red',selfTarget?'투사체 접근':'아군 피격 위험');if(!selfTarget)arena.classList.add('ally-shot');
+launchTimer=setTimeout(()=>{
+if(!running||phase!=='active')return;
+const enemy=arena.querySelector('.enemy'),target=selfTarget?arena.querySelector('.self'):arena.querySelectorAll('.ally')[current.allyIndex];
+if(!enemy||!target)return;
+const a=enemy.getBoundingClientRect(),b=target.getBoundingClientRect(),r=arena.getBoundingClientRect();
+const sx=a.left-r.left+a.width/2,sy=a.top-r.top+a.height/2,ex=b.left-r.left+b.width/2,ey=b.top-r.top+b.height/2;
+const ball=document.createElement('div');ball.className='projectile';arena.appendChild(ball);
+projectile={ball,sx,sy,ex,ey,start:performance.now(),duration:1000};
+const move=now=>{
+if(!projectile||!running||phase!=='active')return;
+const p=Math.min(1,(now-projectile.start)/projectile.duration);
+ball.style.left=(sx+(ex-sx)*p)+'px';ball.style.top=(sy+(ey-sy)*p)+'px';
+if(p<1)raf=requestAnimationFrame(move);else resolve(false);
+};raf=requestAnimationFrame(move);
+},650);
+armLimit(2500);
+}
+function resolve(ok,timedOut=false){
+if(!running||phase!=='active')return;
+const resolvedType=current.type;
+const elapsed=performance.now()-startedAt;
+clearVisual();
+if(ok){
+success++;
+if(resolvedType!=='none'&&resolvedType!=='hardClick')times.push(elapsed);
+const pop=document.createElement('div');pop.className='reaction';
+pop.textContent=resolvedType==='none'?'정확한 판단':resolvedType==='hardClick'?'우클릭 완료':Math.round(elapsed)+' ms';
+arena.appendChild(pop);
+}else fail++;
+current=null;updateStats();
+
+/* 어려움 모드에서 제한 시간 초과 시 즉시 훈련 종료 */
+if(timedOut&&$('modeSelect').value==='hard'){
+finish();
+return;
+}
+
+if($('modeSelect').value==='hard'&&resolvedType!=='hardClick'){
+phase='wait';$('phaseLabel').textContent='우클릭 준비';
+waitTimer=setTimeout(()=>{if(running)trigger('hardClick');},350);
+}else{
+waitTimer=setTimeout(()=>{if(running)nextRound();},200+Math.random()*4800);
+}
+}
+function pointerOver(el){const r=el.getBoundingClientRect();return window.lastMouseX>=r.left&&window.lastMouseX<=r.right&&window.lastMouseY>=r.top&&window.lastMouseY<=r.bottom;}
+document.addEventListener('mousemove',e=>{window.lastMouseX=e.clientX;window.lastMouseY=e.clientY;});
+function handleKey(e){
+if(listening){
+e.preventDefault();
+if(e.key==='Escape'){listening=null;updateKeys();$('keyStatus').textContent='키 설정 취소';return;}
+if(!/^[a-z0-9]$/i.test(e.key))return;
+const value=e.key.toLowerCase();
+if(Object.keys(keys).some(k=>k!==listening&&keys[k]===value)){$('keyStatus').textContent='이미 사용 중인 키입니다.';return;}
+keys[listening]=value;listening=null;updateKeys();$('keyStatus').textContent='키 설정 변경 완료';return;
+}
+if(!running||phase!=='active'||!current||e.repeat)return;
+if(current.type==='hardClick')return;
+const key=e.key.toLowerCase();
+if(current.type==='none'){e.preventDefault();resolve(false);return;}
+let action=null;for(const [name,value] of Object.entries(keys))if(value===key)action=name;
+if(current.type==='status'&&action==='self')resolve(true);
+else if(current.type==='suppress'&&action==='suppress')resolve(true);
+else if(current.type==='shield'&&action==='shield')resolve(true);
+else if(current.type==='ultimate'&&action==='ultimate')resolve(true);
+else if(current.type==='health'&&action==='health')resolve(true);
+else if(current.type==='counter'&&action==='counter')resolve(true);
+else if(current.type==='ultimateResponse'&&action==='ultimateResponse')resolve(true);
+else if(current.type==='shot'&&current.target==='self'&&action==='self')resolve(true);
+else if(current.type==='shot'&&current.target==='ally'){
+const target=arena.querySelectorAll('.ally')[current.allyIndex];
+if(target&&pointerOver(target))resolve(true);else resolve(false);
+}else resolve(false);
+}
+function finish(){
+clearVisual();running=false;phase='done';current=null;
+$('startBtn').disabled=false;$('stopBtn').disabled=true;$('roundSelect').disabled=false;$('modeSelect').disabled=false;
+const n=success+fail;
+$('rSuccess').textContent=success;$('rFail').textContent=fail;
+$('rAccuracy').textContent=(n?Math.round(success/n*100):0)+'%';
+$('rAverage').textContent=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length)+' ms':'-';
+$('result').style.display='block';setArena('blue','훈련 종료','결과를 확인하세요.');updateStats();
+}
+function stop(){if(running)finish();}
+arena.addEventListener('contextmenu',e=>{
+if(running&&phase==='active'&&current&&current.type==='hardClick')handleHardRightClick(e);
+});
+root.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{
+if(running)return;listening=b.dataset.action;updateKeys();$('keyStatus').textContent='새 키를 입력하세요. ESC로 취소';
+}));
+$('startBtn').addEventListener('click',start);$('stopBtn').addEventListener('click',stop);
+document.addEventListener('keydown',handleKey);updateKeys();updateStats();
+})();
+</script>
