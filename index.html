@@ -137,7 +137,8 @@ else if(type==='hardClick')startHardClick();
 updateStats();
 }
 function armLimit(ms){
-const duration=$('modeSelect').value==='hard'?1000:ms;
+const hardAllyShot=$('modeSelect').value==='hard'&&current&&current.type==='shot'&&current.target==='ally';
+const duration=hardAllyShot?1650:($('modeSelect').value==='hard'?1000:ms);
 limitTimer=setTimeout(()=>{
 if(!running||phase!=='active')return;
 resolve(current&&current.type==='none',true);
@@ -195,7 +196,12 @@ const move=now=>{
 if(!projectile||!running||phase!=='active')return;
 const p=Math.min(1,(now-projectile.start)/projectile.duration);
 ball.style.left=(sx+(ex-sx)*p)+'px';ball.style.top=(sy+(ey-sy)*p)+'px';
-if(p<1)raf=requestAnimationFrame(move);else resolve(false);
+if(p<1){
+raf=requestAnimationFrame(move);
+}else{
+const hardAllyShot=$('modeSelect').value==='hard'&&current&&current.type==='shot'&&current.target==='ally';
+resolve(false,hardAllyShot);
+}
 };raf=requestAnimationFrame(move);
 },650);
 armLimit(2500);
