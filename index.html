@@ -60,10 +60,16 @@
 #rt187 .quadrant-label{font-size:12px;font-weight:800;color:#ffffffc9;pointer-events:none}
 #rt187 .hard-progress{position:absolute;top:12px;right:12px;z-index:4;background:#fff;color:#182230;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:850;pointer-events:none}
 #rt187 .hard-instruction{position:absolute;bottom:12px;left:0;right:0;z-index:4;text-align:center;font-size:14px;font-weight:850;color:white;text-shadow:0 1px 4px #0008;pointer-events:none}
+
+/* 게임 규칙 */
+#rt187 .rule-toggle{width:100%;border:0;border-radius:9px;padding:13px;font-weight:750;cursor:pointer;background:#edf1f6;color:#344256;text-align:center}
+#rt187 .rulebook{display:none;margin-top:13px;padding:18px;background:#f8fafc;border:1px solid #e3e8ef;border-radius:10px;font-size:14px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
+#rt187 .rulebook h3{margin:0 0 12px;font-size:17px;color:#182230}
 @media(max-width:650px){#rt187{padding:11px}#rt187 h1{font-size:21px}#rt187 .arena{height:290px}#rt187 .msg{font-size:27px}#rt187 .settings-grid{grid-template-columns:1fr}#rt187 .result-summary{grid-template-columns:1fr 1fr}}
 </style>
 
 <div class="header"><div><h1>REACTION TRAINER</h1><div class="sub">단색 반응 훈련 · Prototype 18.7</div></div><div class="tag">INDEPENDENT TRAINING</div></div>
+
 <section class="panel">
 <div class="arena-top"><div class="round-info"><strong id="roundStat">0 / 20</strong> 회차 진행</div><div class="phase-pill" id="phaseLabel">대기 중</div></div>
 <div class="arena" id="arena"><div class="msg" id="message">훈련을 시작하세요<div class="hint">상황이 발생하면 정확하게 반응하세요</div></div></div>
@@ -71,6 +77,7 @@
 <div class="progress"><div id="progressBar"></div></div><div class="roundline"><span>훈련 진행률</span><span id="progressText">0%</span></div>
 <div class="controls"><button class="primary" id="startBtn">훈련 시작</button><button class="secondary" id="stopBtn" disabled>훈련 종료</button></div>
 </section>
+
 <section class="panel">
 <h2 class="section-heading">훈련 설정</h2>
 <div class="settings-grid">
@@ -89,6 +96,34 @@
 </div>
 <div class="legend">중복 키는 설정할 수 없습니다. ESC로 키 설정을 취소할 수 있습니다.</div><div class="statusline" id="keyStatus">키 설정 준비 완료</div>
 </section>
+
+<!-- 게임 규칙 버튼과 룰북 -->
+<section class="panel">
+<button class="rule-toggle" id="ruleToggle" type="button" aria-expanded="false">게임 규칙 ▼</button>
+<div class="rulebook" id="rulebook">
+<h3>REACTION TRAINER 게임 규칙</h3>
+자기 상태 해제 = 클린즈 제압 외 모든 cc기를 풉니다.
+제압해제는 = 수은 이라생각하는데 제압밖에 못풀어요 기본키 1번입니다.
+위협적인 궁극기 = F로 피해주세요
+아군 상태 해제는 미카엘이라 생각해주세요 기본키 2번입니다 
+적이 날리는 스킬을 보고 스킬이 닿기전에 팀원에 마우스를 대시고 단축키 눌러야 됩니다. ㅠㅠ
+귤! 응수! = W를 빨리 눌러주시면 성공입니다.
+궁극기로 대응 = R 입니다
+투사체가 날아올때 = E를 눌러 스펠쉴드를 써줍시다.  
+체력이 위험 = 3번을 눌러 존야를 써줍시다.   
+
+모든단축키는 바꿀 수 있습니다.
+
+
+어려움 모드가 있습니다.
+
+어려움을 하시면 1초안에 반응못할시 게임이 끝납니다. 근데 틀리면 게임이 계속됩니다.
+
+훈련 사이사이에 불이 들어온 화면을 우클릭으로 눌러야하는 기믹이 있습니다.
+같은 곳이 여러번 뜰때가 있어서 주의
+</div>
+</section>
+
 <section class="panel result" id="result"><h3>훈련 결과</h3><div class="result-summary"><div class="resultitem"><small>정확도</small><strong id="rAccuracy">0%</strong></div><div class="resultitem"><small>평균 반응속도</small><strong id="rAverage">-</strong></div><div class="resultitem"><small>성공</small><strong id="rSuccess">0</strong></div><div class="resultitem"><small>실패</small><strong id="rFail">0</strong></div></div></section>
 </div>
 
@@ -98,6 +133,7 @@ const root=document.getElementById('rt187');if(root.dataset.ready)return;root.da
 const $=id=>root.querySelector('#'+id),arena=$('arena');
 const defaults={self:'d',suppress:'1',shield:'e',ally:'2',ultimate:'f',health:'3',counter:'w',ultimateResponse:'r'};
 let keys={...defaults},listening=null,running=false,phase='idle',round=0,total=20,success=0,fail=0,times=[],current=null,startedAt=0,waitTimer=null,limitTimer=null,launchTimer=null,raf=null,projectile=null,lastTypes=[];
+
 function updateKeys(){root.querySelectorAll('[data-action]').forEach(b=>{b.textContent=keys[b.dataset.action].toUpperCase();b.classList.toggle('listening',listening===b.dataset.action);});}
 function clearTimers(){clearTimeout(waitTimer);clearTimeout(limitTimer);clearTimeout(launchTimer);waitTimer=limitTimer=launchTimer=null;if(raf)cancelAnimationFrame(raf);raf=null;}
 function clearVisual(){clearTimers();arena.querySelectorAll('.dot,.projectile,.reaction,.quadrants,.hard-progress,.hard-instruction').forEach(x=>x.remove());arena.classList.remove('red','green','ally-shot');projectile=null;}
@@ -196,9 +232,8 @@ const move=now=>{
 if(!projectile||!running||phase!=='active')return;
 const p=Math.min(1,(now-projectile.start)/projectile.duration);
 ball.style.left=(sx+(ex-sx)*p)+'px';ball.style.top=(sy+(ey-sy)*p)+'px';
-if(p<1){
-raf=requestAnimationFrame(move);
-}else{
+if(p<1){raf=requestAnimationFrame(move);}
+else{
 const hardAllyShot=$('modeSelect').value==='hard'&&current&&current.type==='shot'&&current.target==='ally';
 resolve(false,hardAllyShot);
 }
@@ -219,13 +254,7 @@ pop.textContent=resolvedType==='none'?'정확한 판단':resolvedType==='hardCli
 arena.appendChild(pop);
 }else fail++;
 current=null;updateStats();
-
-/* 어려움 모드에서 제한 시간 초과 시 즉시 훈련 종료 */
-if(timedOut&&$('modeSelect').value==='hard'){
-finish();
-return;
-}
-
+if(timedOut&&$('modeSelect').value==='hard'){finish();return;}
 if($('modeSelect').value==='hard'&&resolvedType!=='hardClick'){
 phase='wait';$('phaseLabel').textContent='우클릭 준비';
 waitTimer=setTimeout(()=>{if(running)trigger('hardClick');},350);
@@ -272,13 +301,29 @@ $('rAverage').textContent=times.length?Math.round(times.reduce((a,b)=>a+b,0)/tim
 $('result').style.display='block';setArena('blue','훈련 종료','결과를 확인하세요.');updateStats();
 }
 function stop(){if(running)finish();}
+
 arena.addEventListener('contextmenu',e=>{
 if(running&&phase==='active'&&current&&current.type==='hardClick')handleHardRightClick(e);
 });
+
 root.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{
 if(running)return;listening=b.dataset.action;updateKeys();$('keyStatus').textContent='새 키를 입력하세요. ESC로 취소';
 }));
-$('startBtn').addEventListener('click',start);$('stopBtn').addEventListener('click',stop);
-document.addEventListener('keydown',handleKey);updateKeys();updateStats();
+
+$('startBtn').addEventListener('click',start);
+$('stopBtn').addEventListener('click',stop);
+
+/* 게임 규칙 열기 / 닫기 */
+$('ruleToggle').addEventListener('click',()=>{
+const book=$('rulebook');
+const isOpen=book.style.display==='block';
+book.style.display=isOpen?'none':'block';
+$('ruleToggle').textContent=isOpen?'게임 규칙 ▼':'게임 규칙 ▲';
+$('ruleToggle').setAttribute('aria-expanded',String(!isOpen));
+});
+
+document.addEventListener('keydown',handleKey);
+updateKeys();
+updateStats();
 })();
 </script>
